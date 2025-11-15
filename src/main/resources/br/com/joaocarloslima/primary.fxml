@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="cena" prefHeight="480.0" prefWidth="640.0" style="-fx-background-color: #000020;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.joaocarloslima.PrimaryController">
+    <children>
+
+        <ImageView fx:id="imgIcon" fitHeight="30.0" fitWidth="30.0" layoutX="14.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" />
+
+        <ImageView fx:id="imgStar" fitHeight="25.0" fitWidth="25.0" layoutX="52.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@images/badge/star_gold.png" />
+            </image>
+        </ImageView>
+
+        <Text fx:id="txtPontos" fill="WHITE" layoutX="85.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0">
+            <font>
+                <Font name="Consolas Bold" size="24.0" />
+            </font>
+        </Text>
+
+        <ImageView fx:id="imgNivel" fitHeight="30.0" fitWidth="30.0" layoutX="495.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" />
+
+        <Text fx:id="txtNivel" fill="#FFD700" layoutX="533.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="1">
+            <font>
+                <Font name="Consolas Bold" size="24.0" />
+            </font>
+        </Text>
+    </children>
+</AnchorPane>

@@ -1,50 +1,49 @@
 package br.com.joaocarloslima;
 
-import java.io.IOException;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
-/**
- * JavaFX App
- */
+import java.io.IOException;
+import java.net.URL;
+
 public class App extends Application {
 
     private static Scene scene;
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("view" + ".fxml"));
-        Parent root = fxmlLoader.load();
-        Controller controller = fxmlLoader.getController();
-        scene = new Scene(root, 640, 480);
-
-        scene.addEventFilter(KeyEvent.KEY_PRESSED, controller::keyHandler);
-        stage.setTitle("Space Objects");
-        stage.setResizable(false);
-        stage.getIcons().add(new Image("file:src/main/resources/br/com/joaocarloslima/images/icon.png"));
-
-
+        scene = new Scene(loadFXML("primary"), 640, 480);
         stage.setScene(scene);
+        stage.setTitle("Space Objects");
+
+        try {
+            String iconPath = "/br/com/joaocarloslima/images/icon.png";
+            Image appIcon = new Image(App.class.getResourceAsStream(iconPath));
+            stage.getIcons().add(appIcon);
+        } catch (Exception e) {
+            System.out.println("Erro ao carregar ícone da aplicação: " + e.getMessage());
+        }
+
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        String fxmlPath = "/br/com/joaocarloslima/" + fxml + ".fxml";
+        URL fxmlUrl = App.class.getResource(fxmlPath);
+
+        if (fxmlUrl == null) {
+            throw new IOException("Não foi possível encontrar o FXML: " + fxmlPath);
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
         return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }
